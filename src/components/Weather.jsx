@@ -60,6 +60,7 @@ const Weather = () => {
       console.error("Error fetching weather data:", error);
     }
   }
+  
 
   useEffect(() => {
     search("Kathmandu");
@@ -69,7 +70,7 @@ const Weather = () => {
     <div className='weather flex justify-center items-center min-h-screen'>
       <div className="w-80 p-6 search-bar bg-gradient-to-r from-blue-500 to-purple-500 rounded-xl">
         <div className="w-64 search flex justify-between items-center mx-auto">
-          <input ref={inputRef} className='border h-10 p-3 bg-transparent rounded-3xl outline-none text-white' type="text" placeholder='Search city...' />
+          <input ref={inputRef} className='border h-10 p-3 bg-transparent rounded-3xl outline-none text-white' onKeyDown={(e) => {if(e.key === "Enter")search(inputRef.current.value)}} type="text" placeholder='Search city...' />
           <div onClick={() => search(inputRef.current.value)} className="icon h-10 w-10 cursor-pointer bg-white flex justify-center items-center rounded-full">
             <img onClick={() => search(inputRef.current.value)} className='h-5 w-5 cursor-pointer' src={search_icon} alt="search icon" />
           </div>
@@ -96,7 +97,6 @@ const Weather = () => {
             </div>
           </div>
         </div>
-
       </div>
     </div>
   )
